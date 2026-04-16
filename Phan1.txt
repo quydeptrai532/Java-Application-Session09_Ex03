@@ -1,0 +1,14 @@
+Phần 1 - Báo cáo phân tích (I/O) và Thiết kế giải pháp
+1. Lựa chọn công cụ: Dùng Cookie hay Session?
+
+Quyết định: Bắt buộc phải dùng Cookie.
+
+Giải thích: * Session: Bản chất Session lưu trữ dữ liệu trên Server, và Server nhận diện Client thông qua một Session ID (thường được lưu dưới dạng một cookie tạm thời). Khi người dùng tắt trình duyệt, cookie tạm thời này bị xóa sạch, dẫn đến mất kết nối với Session cũ. Do đó, Session không thể đáp ứng yêu cầu "tắt máy tính đi ngủ hôm sau mở lại vẫn còn".
+
+Cookie: Được lưu trữ vật lý dưới dạng file text trên ổ cứng (hoặc bộ nhớ của trình duyệt) của người dùng. Cookie cho phép chúng ta cài đặt thời gian sống (Max-Age hoặc Expires), nên nó có thể tồn tại qua nhiều ngày kể cả khi tắt máy tính, phù hợp hoàn hảo cho việc lưu cấu hình Theme.
+
+2. Giải quyết bẫy dữ liệu: Chống Hacker dùng XSS đọc Cookie
+
+Giải pháp: Để chặn Hacker dùng mã độc JavaScript (ví dụ: console.log(document.cookie)) đọc được file lưu trữ cấu hình, chúng ta phải bật cờ HttpOnly khi tạo Cookie.
+
+Tác dụng: Khi cờ HttpOnly được bật là true, trình duyệt sẽ khóa hoàn toàn quyền truy cập của JavaScript vào Cookie này. Cookie lúc này chỉ có thể được đính kèm vào các Request HTTP gửi lên Server, giúp vô hiệu hóa hoàn toàn các kịch bản đánh cắp qua XSS.
